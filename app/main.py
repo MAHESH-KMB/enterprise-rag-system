@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from openai import OpenAIError
 from app.index import DocumentIndex
+from app.answer import answer
 
 app = FastAPI(title="Enterprise RAG System")
 index = DocumentIndex()
@@ -36,3 +37,7 @@ def ingest(body: Document):
 @app.post("/search")
 def search(body: Query):
     return {"results": execute(index.search, body.query, body.k)}
+
+@app.post("/ask")
+def ask(body: Query):
+    return execute(answer, index, body.query, body.k)
